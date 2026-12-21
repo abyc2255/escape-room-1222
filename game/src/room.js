@@ -220,7 +220,7 @@ function drawCabinet(c, s) {
     c.fillStyle = '#160f04'; rr(c, x + 16, y + 16, w - 32, h - 32, 4); c.fill();
     c.fillStyle = '#d9c9a0'; c.font = 'italic 14px Georgia'; c.textAlign = 'center';
     c.fillText('empty, but for salt', x + w / 2, y + h / 2 + 40);
-    c.save(); c.translate(x + w - 8, y + 10); c.transform(0.34, 0.05, 0, 1, 0, 0);
+    c.save(); c.translate(x + w - 8, y + 10); c.transform(0.18, 0.03, 0, 1, 0, 0);
     c.fillStyle = '#5a4126'; rr(c, 0, 0, w - 24, h - 20, 5); c.fill(); c.restore();
   } else {
     // two tide dials on the face
@@ -236,7 +236,7 @@ function drawCabinet(c, s) {
     c.fillRect(x + w / 2 - 2.5, y + 188, 5, 12);
   }
   c.fillStyle = '#9fb4c8'; c.font = 'italic 13px Georgia'; c.textAlign = 'center';
-  c.fillText('tide cabinet · lock I', x + w / 2, y + h + 22);
+  c.fillText('tide cabinet · lock I', x + w / 2, y - 8);
 }
 
 function drawSafe(c, s, t) {
@@ -267,7 +267,7 @@ function drawSafe(c, s, t) {
     c.beginPath(); c.arc(x + w - 28, y + 34, 5, 0, 7); c.fill();
   }
   c.fillStyle = '#9fb4c8'; c.font = 'italic 13px Georgia'; c.textAlign = 'center';
-  c.fillText('brass safe · lock II', x + w / 2, y + h + 22);
+  c.fillText('brass safe · lock II', x + w / 2, y - 8);
 }
 
 function drawDoor(c, s, t) {
@@ -280,7 +280,7 @@ function drawDoor(c, s, t) {
     c.beginPath(); c.arc(x + w / 2, y + 150, 34, 0, 7); c.fill();
     c.fillStyle = 'rgba(20,50,80,0.55)';
     for (let i = 0; i < 8; i++) c.fillRect(x + 12, y + 330 + i * 20, w - 24 - (i % 3) * 26, 5);
-    c.save(); c.translate(x + w - 4, y); c.transform(0.42, 0.03, 0, 1, 0, 0);
+    c.save(); c.translate(x + w - 4, y); c.transform(0.2, 0.02, 0, 1, 0, 0);
     c.fillStyle = '#2c3c55'; rr(c, -w, 0, w, h, 6); c.fill(); c.restore();
     return;
   }
@@ -318,7 +318,7 @@ function drawDoor(c, s, t) {
     c.fillText('the key has turned…', cx, y + 468);
   }
   c.fillStyle = '#9fb4c8'; c.font = 'italic 13px Georgia'; c.textAlign = 'center';
-  c.fillText('iron door · lock III', cx, y + h + 24);
+  c.fillText('iron door · lock III', cx, y - 20);
 }
 
 function drawExtras(c, s, t) {
@@ -343,9 +343,11 @@ function drawExtras(c, s, t) {
   // rug with chalk arrow
   c.fillStyle = '#4a2436'; rr(c, 430, 592, 330, 76, 10); c.fill();
   c.strokeStyle = '#c9a45c'; c.lineWidth = 2; rr(c, 444, 602, 302, 56, 8); c.stroke();
-  c.strokeStyle = 'rgba(240,240,230,0.65)'; c.lineWidth = 3;
-  c.beginPath(); c.moveTo(560, 636); c.lineTo(680, 622); c.stroke();
-  c.beginPath(); c.moveTo(680, 622); c.lineTo(656, 612); c.moveTo(680, 622); c.lineTo(660, 636); c.stroke();
+  c.strokeStyle = 'rgba(240,240,230,0.4)'; c.lineWidth = 2;
+  c.beginPath(); c.moveTo(596, 634); c.lineTo(664, 626); c.stroke();
+  c.beginPath(); c.moveTo(664, 626); c.lineTo(648, 619); c.moveTo(664, 626); c.lineTo(650, 634); c.stroke();
+  c.fillStyle = 'rgba(201,164,92,0.5)';
+  for (let i = 0; i < 7; i++) { c.beginPath(); c.arc(478 + i * 40, 630, 5, 0, 7); c.fill(); }
   // vignette
   const v = c.createRadialGradient(640, 350, 320, 640, 360, 820);
   v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.55)');
