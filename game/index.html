@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salt &amp; Starlight — The Keeper's Last Tide</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="room" width="1280" height="720"></canvas>
+  <div id="hud">
+    <div id="title">SALT &amp; STARLIGHT<span>the keeper's last tide</span></div>
+    <div id="clock">tide rises in <b id="timer">12:00</b></div>
+    <div id="locks" aria-label="locks opened"></div>
+  </div>
+  <div id="note" class="hidden"></div>
+  <div id="panel" class="hidden"></div>
+  <div id="inventory"><span class="inv-label">INVENTORY</span><div id="items"></div>
+    <button id="hintBtn" type="button">hint</button>
+    <button id="soundBtn" type="button">sound on</button>
+  </div>
+  <div id="toast" class="hidden"></div>
+</main>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
